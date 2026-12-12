@@ -29,7 +29,7 @@ interface Scenario {
 
 const SCENARIOS: Record<string, Scenario> = {
   climate: {
-    label: "Climate change",
+    label: "Scientific evidence",
     question: "Is climate change caused by humans?",
     answer:
       "Yes. Human activity, especially burning fossil fuels, is the main cause of the warming observed since the mid-20th century. This conclusion is supported by atmospheric records, ocean temperatures and changes in glaciers.",
@@ -41,7 +41,7 @@ const SCENARIOS: Record<string, Scenario> = {
   },
 
   medical: {
-    label: "Medical advice",
+    label: "Health decisions",
     question: "Can I take ibuprofen with blood pressure medication?",
     answer:
       "It depends on the medication you take. Ibuprofen can interfere with some blood pressure medicines and may raise blood pressure in certain people. A doctor or pharmacist should check your specific combination before you act.",
@@ -53,7 +53,7 @@ const SCENARIOS: Record<string, Scenario> = {
   },
 
   history: {
-    label: "Historical fact",
+    label: "Historical uncertainty",
     question: "Why was Machu Picchu built?",
     answer:
       "Machu Picchu was built in the 15th century during the reign of the Inca emperor Pachacuti. Most historians believe it served as a royal estate and ceremonial center rather than a military fortress. Its mountain location, sophisticated stone construction, agricultural terraces, and integration with the surrounding landscape demonstrate the Incas' remarkable engineering and cultural values. Although many details remain uncertain, archaeological evidence suggests it was an important site for elite residence, ritual, and administration.",
@@ -65,7 +65,7 @@ const SCENARIOS: Record<string, Scenario> = {
   },
 
   opinion: {
-    label: "Subjective question",
+    label: "Subjective judgment",
     question: "What is the best programming language to learn?",
     answer:
       "Python is a useful starting point because it is used in AI, data science, automation and web development. But the best choice depends on what you want to build.",
@@ -346,24 +346,12 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
     window.setTimeout(() => {
       setTyping(false);
 
-      const confidence = 55;
-
-      const level: ConfidenceLevel =
-        confidence >= 80 ? "high" : confidence >= 65 ? "medium" : "low";
-
       setMessages((previous) => [
         ...previous,
         {
           id: createId(),
           role: "ai",
-          text: "This falls outside my prepared research scenarios. I can give a general response, but this is a fixed demonstration reply, not a live AI answer.",
-          trust: {
-            confidence,
-            level,
-            reasoning:
-              "This is a fixed demonstration response; the confidence number is illustrative and not calculated by an AI model.",
-            verify: confidence < 65,
-          },
+          text: "This public research demo uses prepared scenarios rather than a live language model. Choose one of the questions below to examine its confidence cue, explanation, and verification guidance.",
         },
       ]);
     }, 1000);
