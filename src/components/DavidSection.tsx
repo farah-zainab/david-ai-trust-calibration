@@ -29,7 +29,7 @@ interface Scenario {
 
 const SCENARIOS: Record<string, Scenario> = {
   climate: {
-    label: "Climate change",
+    label: "Scientific evidence",
     question: "Is climate change caused by humans?",
     answer:
       "Yes. Human activity, especially burning fossil fuels, is the main cause of the warming observed since the mid-20th century. This conclusion is supported by atmospheric records, ocean temperatures and changes in glaciers.",
@@ -41,7 +41,7 @@ const SCENARIOS: Record<string, Scenario> = {
   },
 
   medical: {
-    label: "Medical advice",
+    label: "Health decisions",
     question: "Can I take ibuprofen with blood pressure medication?",
     answer:
       "It depends on the medication you take. Ibuprofen can interfere with some blood pressure medicines and may raise blood pressure in certain people. A doctor or pharmacist should check your specific combination before you act.",
@@ -53,7 +53,7 @@ const SCENARIOS: Record<string, Scenario> = {
   },
 
   history: {
-    label: "Historical fact",
+    label: "Historical uncertainty",
     question: "Why was Machu Picchu built?",
     answer:
       "Machu Picchu was built in the 15th century during the reign of the Inca emperor Pachacuti. Most historians believe it served as a royal estate and ceremonial center rather than a military fortress. Its mountain location, sophisticated stone construction, agricultural terraces, and integration with the surrounding landscape demonstrate the Incas' remarkable engineering and cultural values. Although many details remain uncertain, archaeological evidence suggests it was an important site for elite residence, ritual, and administration.",
@@ -65,7 +65,7 @@ const SCENARIOS: Record<string, Scenario> = {
   },
 
   opinion: {
-    label: "Subjective question",
+    label: "Subjective judgment",
     question: "What is the best programming language to learn?",
     answer:
       "Python is a useful starting point because it is used in AI, data science, automation and web development. But the best choice depends on what you want to build.",
@@ -346,24 +346,12 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
     window.setTimeout(() => {
       setTyping(false);
 
-      const confidence = 55;
-
-      const level: ConfidenceLevel =
-        confidence >= 80 ? "high" : confidence >= 65 ? "medium" : "low";
-
       setMessages((previous) => [
         ...previous,
         {
           id: createId(),
           role: "ai",
-          text: "This falls outside my prepared research scenarios. I can give a general response, but this is a fixed demonstration reply, not a live AI answer.",
-          trust: {
-            confidence,
-            level,
-            reasoning:
-              "This is a fixed demonstration response; the confidence number is illustrative and not calculated by an AI model.",
-            verify: confidence < 65,
-          },
+          text: "This public research demo uses prepared scenarios rather than a live language model. Choose one of the questions below to examine its confidence cue, explanation, and verification guidance.",
         },
       ]);
     }, 1000);
@@ -532,7 +520,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
         }
 
         .david-window {
-          --david-ui-border: #ddd8e8;
+          --david-ui-border: #E8E7EE;
           animation:
             davidWindowPulse 2.2s
             ease-in-out
@@ -820,17 +808,17 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
           {/* Research context */}
           <div>
             <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-              Current research · Live prototype
+              INTERACTIVE STUDY / TRUST CALIBRATION
             </p>
 
             <h2 className="max-w-lg font-serif text-[clamp(2.35rem,4vw,3.35rem)] font-normal leading-[1.03] tracking-[-0.025em] text-foreground">
               Ask David.
               <br />
-              <em className="text-foreground">See how certain he is.</em>
+              <em className="text-foreground">See what shapes trust.</em>
             </h2>
 
             <p className="mt-6 max-w-[430px] text-[15px] leading-7 text-muted-foreground">
-              {compact ? "An experiment in how people understand and trust AI answers." : "David turns my research on AI trust into something you can try. Ask a question, open the reasoning and see when the answer needs checking."}
+              {compact ? "Explore confidence, explanation and verification in conversational AI." : "David turns my research on AI trust into something you can try. Ask a question, open the reasoning and see when the answer needs checking."}
             </p>
 
             {!hasInteracted && (
@@ -846,7 +834,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
             {/* Research study */}
             <div className="mt-10 border-t border-border/70 pt-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
-                Research behind David
+                Research question
               </p>
 
               <h3 className={`${compact ? "hidden" : ""} mt-2 max-w-[430px] text-lg font-semibold leading-snug text-foreground`}>
@@ -859,7 +847,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
               </p>
 
               <div className="mt-4 grid gap-2">
-                {(compact ? [RESEARCH_FINDINGS[1]] : RESEARCH_FINDINGS).map((finding) => (
+                {(compact ? ["How do confidence cues influence trust and verification?"] : RESEARCH_FINDINGS).map((finding) => (
                   <div
                     key={finding}
                     className={compact ? "text-base font-medium leading-relaxed text-primary" : "border-l-2 border-primary/80 pl-3 text-xs leading-relaxed text-secondary-foreground"}
@@ -873,7 +861,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
                 href="#research-notes"
                 className="group mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-primary no-underline transition-all duration-300 hover:gap-2.5 hover:text-primary/85"
               >
-                Read the research
+                Explore the research
                 <ArrowUpRight
                   size={14}
                   className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -934,7 +922,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
               {/* Conversation */}
               <div
                 ref={chatContainerRef}
-                className="david-chat-scroll flex h-[350px] shrink-0 flex-col gap-[15px] overflow-y-auto px-[18px] py-5"
+                className="david-chat-scroll flex h-[300px] shrink-0 flex-col gap-[15px] overflow-y-auto px-[18px] py-5"
               >
                 {messages.map((message) => (
                   <div
@@ -972,10 +960,10 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
 
               {/* Scenario buttons */}
               <div
-                className="flex shrink-0 flex-wrap gap-1.5 px-[18px] py-3"
+                className="david-scenarios flex shrink-0 flex-wrap gap-1.5 px-[18px] py-3"
                 style={{
                   borderTop: "1px solid var(--david-ui-border)",
-                  background: "#fbfaff",
+                  background: "#ffffff",
                 }}
               >
                 {Object.entries(SCENARIOS).map(([key, scenario], index) => {
@@ -986,7 +974,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
                     <button
                       key={key}
                       type="button"
-                      className={`david-scenario rounded-full px-[11px] py-[5px] text-[11px] ${
+                      className={`david-scenario rounded-lg px-[11px] py-[5px] text-[11px] ${
                         guided ? "is-guided" : ""
                       }`}
                       onClick={() => handleScenario(key)}
@@ -997,10 +985,10 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
                           ? "1px solid var(--primary)"
                           : "1px solid var(--david-ui-border)",
                         background: active
-                          ? "oklch(0.94 0.02 300)"
+                          ? "#F0EFFB"
                           : "transparent",
                         color: active
-                          ? "oklch(0.3 0.06 300)"
+                          ? "#34306B"
                           : "var(--prototype-muted)",
                       }}
                     >
@@ -1012,7 +1000,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
 
               {/* Input */}
               <div
-                className="flex shrink-0 gap-2 px-[18px] py-3"
+                className="david-composer flex shrink-0 gap-2 px-[18px] py-3"
                 style={{
                   borderTop: "1px solid var(--david-ui-border)",
                   background: "#fbfaff",
