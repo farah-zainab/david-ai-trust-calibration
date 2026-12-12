@@ -532,7 +532,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
         }
 
         .david-window {
-          --david-ui-border: #ddd8e8;
+          --david-ui-border: #E8E7EE;
           animation:
             davidWindowPulse 2.2s
             ease-in-out
@@ -820,17 +820,17 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
           {/* Research context */}
           <div>
             <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-              Current research · Live prototype
+              INTERACTIVE STUDY / TRUST CALIBRATION
             </p>
 
             <h2 className="max-w-lg font-serif text-[clamp(2.35rem,4vw,3.35rem)] font-normal leading-[1.03] tracking-[-0.025em] text-foreground">
               Ask David.
               <br />
-              <em className="text-foreground">See how certain he is.</em>
+              <em className="text-foreground">See what shapes trust.</em>
             </h2>
 
             <p className="mt-6 max-w-[430px] text-[15px] leading-7 text-muted-foreground">
-              {compact ? "An experiment in how people understand and trust AI answers." : "David turns my research on AI trust into something you can try. Ask a question, open the reasoning and see when the answer needs checking."}
+              {compact ? "Explore confidence, explanation and verification in conversational AI." : "David turns my research on AI trust into something you can try. Ask a question, open the reasoning and see when the answer needs checking."}
             </p>
 
             {!hasInteracted && (
@@ -846,7 +846,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
             {/* Research study */}
             <div className="mt-10 border-t border-border/70 pt-6">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
-                Research behind David
+                Research question
               </p>
 
               <h3 className={`${compact ? "hidden" : ""} mt-2 max-w-[430px] text-lg font-semibold leading-snug text-foreground`}>
@@ -859,7 +859,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
               </p>
 
               <div className="mt-4 grid gap-2">
-                {(compact ? [RESEARCH_FINDINGS[1]] : RESEARCH_FINDINGS).map((finding) => (
+                {(compact ? ["How do confidence cues influence trust and verification?"] : RESEARCH_FINDINGS).map((finding) => (
                   <div
                     key={finding}
                     className={compact ? "text-base font-medium leading-relaxed text-primary" : "border-l-2 border-primary/80 pl-3 text-xs leading-relaxed text-secondary-foreground"}
@@ -873,7 +873,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
                 href="#research-notes"
                 className="group mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-primary no-underline transition-all duration-300 hover:gap-2.5 hover:text-primary/85"
               >
-                Read the research
+                Explore the research
                 <ArrowUpRight
                   size={14}
                   className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -934,7 +934,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
               {/* Conversation */}
               <div
                 ref={chatContainerRef}
-                className="david-chat-scroll flex h-[350px] shrink-0 flex-col gap-[15px] overflow-y-auto px-[18px] py-5"
+                className="david-chat-scroll flex h-[300px] shrink-0 flex-col gap-[15px] overflow-y-auto px-[18px] py-5"
               >
                 {messages.map((message) => (
                   <div
@@ -972,10 +972,10 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
 
               {/* Scenario buttons */}
               <div
-                className="flex shrink-0 flex-wrap gap-1.5 px-[18px] py-3"
+                className="david-scenarios flex shrink-0 flex-wrap gap-1.5 px-[18px] py-3"
                 style={{
                   borderTop: "1px solid var(--david-ui-border)",
-                  background: "#fbfaff",
+                  background: "#ffffff",
                 }}
               >
                 {Object.entries(SCENARIOS).map(([key, scenario], index) => {
@@ -986,7 +986,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
                     <button
                       key={key}
                       type="button"
-                      className={`david-scenario rounded-full px-[11px] py-[5px] text-[11px] ${
+                      className={`david-scenario rounded-lg px-[11px] py-[5px] text-[11px] ${
                         guided ? "is-guided" : ""
                       }`}
                       onClick={() => handleScenario(key)}
@@ -997,10 +997,10 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
                           ? "1px solid var(--primary)"
                           : "1px solid var(--david-ui-border)",
                         background: active
-                          ? "oklch(0.94 0.02 300)"
+                          ? "#F0EFFB"
                           : "transparent",
                         color: active
-                          ? "oklch(0.3 0.06 300)"
+                          ? "#34306B"
                           : "var(--prototype-muted)",
                       }}
                     >
@@ -1012,7 +1012,7 @@ export function DavidSection({ compact = false }: { compact?: boolean } = {}) {
 
               {/* Input */}
               <div
-                className="flex shrink-0 gap-2 px-[18px] py-3"
+                className="david-composer flex shrink-0 gap-2 px-[18px] py-3"
                 style={{
                   borderTop: "1px solid var(--david-ui-border)",
                   background: "#fbfaff",
