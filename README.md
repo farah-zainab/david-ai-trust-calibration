@@ -2,6 +2,16 @@
 
 Standalone research demo by Farah Zainab. This public presentation explores confidence cues, AI answer explanations, and verification prompts in a conversational interface.
 
+
+## Research question and design rationale
+
+How can confidence cues, explanations and opportunities for verification help people judge when to rely on a conversational AI answer? The interface explores calibrated reliance rather than maximizing trust. Prepared scenarios make the interaction repeatable without pretending to evaluate a live model.
+
+### Technical overview
+
+React, TypeScript, Vite, Tailwind CSS and Lucide icons. GitHub Actions defines a Pages build and deployment workflow. The package scripts provide development and production builds; no automated test script is declared. This demonstration does not establish empirical effectiveness or accessibility conformance.
+
+
 ## What the visitor can try
 - Choose a prepared scenario: climate, health, history, or subjective questions.
 - Read a scripted AI answer, confidence indicator, rationale, and verification cue.
