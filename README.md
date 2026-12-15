@@ -29,6 +29,6 @@ npm run build
 2. Upload the **contents** of this folder to the repository root, not the enclosing folder.
 3. In repository **Settings → Pages**, choose **GitHub Actions** as the build source.
 4. Open **Actions** to watch the `Publish David research demo` workflow.
-5. Upon success, visit `https://farah-zainab.github.io/david-ai-trust-calibration/`.
+5. Upon success, visit `https://farahzn.github.io/david-ai-trust-calibration/`.
 
 GitHub Pages is free for public repositories on GitHub Free and does not use Netlify build credits.
